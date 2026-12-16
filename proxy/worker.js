@@ -22,7 +22,7 @@ const EMOTIONS = [
   "angry", "heart", "shy", "melon", "cheer", "confused", "beg", "giggle",
 ];
 
-const MODEL = "meta-llama/Llama-3.3-70B-Instruct";
+const MODEL = "Qwen/Qwen3-30B-A3B-Instruct-2507";
 const API_URL = "https://api.tokenfactory.nebius.com/v1/chat/completions";
 const TIMEOUT_MS = 2500;
 const MIN_CONFIDENCE = 0.55;

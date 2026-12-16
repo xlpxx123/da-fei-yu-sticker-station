@@ -21,7 +21,7 @@ fits your mood. Two layers:
    priority order, bilingual keywords, and an honest fallback
    ("没太听懂，先给你一张快乐的") when nothing matches.
 2. **Open-model upgrade** (this week's ship) — the sentence is classified by
-   an open model on **Nebius Token Factory** (`meta-llama/Llama-3.3-70B-Instruct`,
+   an open model on **Nebius Token Factory** (`Qwen/Qwen3-30B-A3B-Instruct-2507`,
    OpenAI-compatible API at `api.tokenfactory.nebius.com/v1`). The model
    returns one of the 16 emotions plus a confidence score as JSON. The local
    result shows first; a confident model result refines it. Low confidence,
