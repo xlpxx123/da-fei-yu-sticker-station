@@ -363,6 +363,52 @@
       .zukan figcaption { padding: 12px 16px 14px; font-size: 0.9rem; line-height: 1.6; color: var(--ink-soft); }
       .zukan figcaption strong { color: var(--navy); }
 
+      /* ---------- 意见栏 ---------- */
+      .feedback { margin-top: 44px; }
+      .feedback h2 {
+        font-family: "ZCOOL KuaiLe", "PingFang SC", sans-serif;
+        font-weight: 400;
+        font-size: 1.6rem;
+        color: var(--navy);
+        text-align: center;
+        margin: 0 0 6px;
+      }
+      .feedback .sub { text-align: center; color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 16px; }
+      .fb-card {
+        max-width: 560px;
+        margin: 0 auto;
+        background: var(--paper);
+        border: 1.5px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        padding: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .fb-card { background: #101f42; }
+      }
+      .fb-label { display: block; font-size: 0.95rem; font-weight: 600; color: var(--ink); line-height: 1.55; margin-bottom: 10px; }
+      .fb-label span { display: block; font-size: 0.82rem; font-weight: 400; color: var(--ink-soft); }
+      .fb-card textarea, .fb-card input {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1.5px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 1rem;
+        font-family: inherit;
+        line-height: 1.55;
+      }
+      .fb-card textarea { resize: vertical; min-height: 5.2em; }
+      .fb-card input { min-height: 2.75rem; margin-top: 10px; }
+      .fb-card textarea:focus, .fb-card input:focus { outline: 2px solid var(--sky); outline-offset: 1px; border-color: var(--sky); }
+      .fb-actions { display: flex; gap: 8px; margin-top: 12px; }
+      .btn-ghost { background: transparent; color: var(--navy); }
+      .fb-actions .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .fb-actions .btn:disabled:active { transform: none; }
+      .fb-note { margin: 10px 0 0; font-size: 0.84rem; font-weight: 600; color: var(--gold); text-align: center; }
+      .fb-note2 { margin: 8px 0 0; font-size: 0.82rem; color: var(--ink-soft); line-height: 1.55; text-align: center; }
+
       footer {
         text-align: center;
         color: var(--ink-soft);
@@ -532,19 +578,54 @@
         <section class="zukan" aria-label="大肥鱼图鉴">
           <div class="lace" aria-hidden="true"></div>
           <h2>大肥鱼图鉴</h2>
-          <p class="sub">彩蛋两枚：表情包之外的本鱼</p>
+          <p class="sub">彩蛋五枚：表情包之外的本鱼</p>
           <figure>
-            <button type="button" id="sailor-open" aria-label="放大查看水手服全身图">
+            <button type="button" id="sailor-open" aria-label="放大查看水手服全身图" data-id="zukan-sailor" data-name="水手服的大肥鱼" data-file="assets/sailor.webp" data-hint="图鉴 No.001 · 深蓝水手服全身造型" data-save="大肥鱼-水手服全身图.webp" data-meta="WebP · 0.4 MB">
               <img src="assets/sailor.webp" alt="大肥鱼水手服全身造型：深蓝水手服领结、百褶裙、大腿袜与黑色乐福鞋，第一人称视角" loading="lazy" />
             </button>
             <figcaption><strong>No.001 · 水手服的大肥鱼</strong>——平时是端着笔记本的女仆，换上水手服就是另一副样子。深蓝领结、百褶裙、大腿袜，乐福鞋也好好穿上了。</figcaption>
           </figure>
           <figure id="real">
-            <button type="button" id="real-open" aria-label="放大查看真人版大肥鱼">
+            <button type="button" id="real-open" aria-label="放大查看真人版大肥鱼" data-id="zukan-real" data-name="真人版大肥鱼" data-file="assets/real.webp" data-hint="图鉴 No.002 · 真实感照片风 · 第一人称视角特写" data-save="大肥鱼-真人版.webp" data-meta="WebP · 0.4 MB">
               <img src="assets/real.webp" alt="真人版大肥鱼特写：真实感照片风，蓝发鲸鱼娘女仆在咖啡厅里伸手向镜头，第一人称视角" loading="lazy" />
             </button>
             <figcaption><strong>No.002 · 真人版大肥鱼</strong>——从画里走出来的本鱼：蓝发、女仆头饰、鲸尾一样不少，围裙上还绣着小鲸鱼。在咖啡厅向你伸出手，像在说「走啦」。</figcaption>
           </figure>
+          <figure id="real-tray">
+            <button type="button" aria-label="放大查看真人版大肥鱼·女仆托盘" data-id="zukan-real-tray" data-name="真人版大肥鱼·女仆托盘" data-file="assets/real-tray.webp" data-hint="图鉴 No.003 · 真实感照片风 · 端着托盘上菜" data-save="大肥鱼-真人版女仆托盘.webp" data-meta="WebP · 0.5 MB">
+              <img src="assets/real-tray.webp" alt="真人版大肥鱼端着托盘：真实感照片风，蓝发鲸鱼娘女仆在咖啡厅里把草莓蛋糕和印着小鲸鱼的拿铁端到你桌边，鲸尾在身后" loading="lazy" />
+            </button>
+            <figcaption><strong>No.003 · 真人版大肥鱼·女仆托盘</strong>——端着托盘来到你桌边：草莓蛋糕配一杯印着小鲸鱼的拿铁，鲸尾在身后轻轻晃。「主人，请慢用——」</figcaption>
+          </figure>
+          <figure id="real-seaside">
+            <button type="button" aria-label="放大查看真人版大肥鱼·水手服海边" data-id="zukan-real-seaside" data-name="真人版大肥鱼·水手服海边" data-file="assets/real-seaside.webp" data-hint="图鉴 No.004 · 真实感照片风 · 夕阳海边全身" data-save="大肥鱼-真人版水手服海边.webp" data-meta="WebP · 0.6 MB">
+              <img src="assets/real-seaside.webp" alt="真人版大肥鱼站在夕阳下的海边栈桥上：真实感照片风，水手服领结、百褶裙、大腿袜与乐福鞋，蓝发被海风吹起，鲸尾伸向海面" loading="lazy" />
+            </button>
+            <figcaption><strong>No.004 · 真人版大肥鱼·水手服海边</strong>——下班后换上水手服去海边散步，夕阳把海面染成金色，海风把蓝发吹得乱蓬蓬。鲸鱼本来就属于大海嘛。</figcaption>
+          </figure>
+          <figure id="real-cocoa">
+            <button type="button" aria-label="放大查看真人版大肥鱼·冬日可可" data-id="zukan-real-cocoa" data-name="真人版大肥鱼·冬日可可" data-file="assets/real-cocoa.webp" data-hint="图鉴 No.005 · 真实感照片风 · 雪夜热可可" data-save="大肥鱼-真人版冬日可可.webp" data-meta="WebP · 0.7 MB">
+              <img src="assets/real-cocoa.webp" alt="真人版大肥鱼在雪夜街头捧着热可可：真实感照片风，米白毛衣配深蓝围巾，杯子上印着小鲸鱼，鲸尾沾着雪花" loading="lazy" />
+            </button>
+            <figcaption><strong>No.005 · 真人版大肥鱼·冬日可可</strong>——雪夜里捧着一杯热可可，奶油顶上撒了可可粉，杯子上还有小鲸鱼。围巾裹得严严实实，笑得眼睛弯弯。</figcaption>
+          </figure>
+        </section>
+
+        <section class="feedback" id="feedback" aria-label="意见栏">
+          <div class="lace" aria-hidden="true"></div>
+          <h2>想要什么新表情？</h2>
+          <p class="sub">Request a sticker / Share feedback</p>
+          <div class="fb-card">
+            <label class="fb-label" for="fb-text">写下你想要的表情包，或任何意见<span>What sticker should Da Fei Yu perform next?</span></label>
+            <textarea id="fb-text" rows="3" maxlength="500" placeholder="比如：想要一张「摸鱼中」的，趴在桌上打瞌睡 / e.g. a sleepy-at-work one, please"></textarea>
+            <input id="fb-name" type="text" maxlength="30" placeholder="昵称（可选）· Your name (optional)" aria-label="昵称（可选）" autocomplete="off" />
+            <div class="fb-actions">
+              <button class="btn btn-save" id="fb-send" type="button" disabled>发送 Send</button>
+              <button class="btn btn-ghost" id="fb-copy" type="button" disabled>复制 Copy</button>
+            </div>
+            <p class="fb-note" id="fb-note">先写一句想要的表情吧 · Write your idea first</p>
+            <p class="fb-note2">意见会发到站长邮箱，可能会做成新表情上架。Your idea goes to the station master's inbox — it might become a real sticker.</p>
+          </div>
         </section>
       </main>
 
@@ -592,10 +673,10 @@
 
       /* 实际文件大小（MB），标注在保存按钮上 */
       var SIZES = {
-        laugh: "2.4", cry: "2.4", speechless: "2.2", shock: "2.5",
+        laugh: "2.2", cry: "2.3", speechless: "2.0", shock: "2.3",
         like: "3.2", ok: "2.4", thanks: "2.8", night: "2.7",
-        angry: "2.4", heart: "2.8", shy: "3.0", melon: "3.4",
-        cheer: "2.4", confused: "2.4", beg: "2.9", giggle: "2.2"
+        angry: "2.0", heart: "2.3", shy: "2.6", melon: "3.4",
+        cheer: "2.4", confused: "1.9", beg: "2.5", giggle: "2.2"
       };
       function fileMeta(s) { return s.meta || ("GIF · " + SIZES[s.id] + " MB"); }
 
@@ -791,28 +872,73 @@
       lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
 
-      document.getElementById("sailor-open").addEventListener("click", function () {
-        openLightbox({
-          id: "zukan-sailor",
-          name: "水手服的大肥鱼",
-          file: "assets/sailor.webp",
-          hint: "图鉴 No.001 · 深蓝水手服全身造型",
-          saveName: "大肥鱼-水手服全身图.webp",
-          meta: "WebP · 0.4 MB"
+      /* 图鉴五张：点开大图（信息写在按钮 data-* 上） */
+      document.querySelectorAll(".zukan figure button[data-file]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openLightbox({
+            id: btn.getAttribute("data-id"),
+            name: btn.getAttribute("data-name"),
+            file: btn.getAttribute("data-file"),
+            hint: btn.getAttribute("data-hint"),
+            saveName: btn.getAttribute("data-save"),
+            meta: btn.getAttribute("data-meta")
+          });
+          if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
         });
-        if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
       });
 
-      document.getElementById("real-open").addEventListener("click", function () {
-        openLightbox({
-          id: "zukan-real",
-          name: "真人版大肥鱼",
-          file: "assets/real.webp",
-          hint: "图鉴 No.002 · 真实感照片风 · 第一人称视角特写",
-          saveName: "大肥鱼-真人版.webp",
-          meta: "WebP · 0.4 MB"
-        });
-        if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+      /* ---------- 意见栏：邮件发送 + 复制兜底 ---------- */
+      var fbText = document.getElementById("fb-text");
+      var fbName = document.getElementById("fb-name");
+      var fbSend = document.getElementById("fb-send");
+      var fbCopy = document.getElementById("fb-copy");
+      var fbNote = document.getElementById("fb-note");
+
+      function fbBody() {
+        var n = fbName.value.trim();
+        return (n ? "昵称 Name: " + n + "\n\n" : "") + "想要的表情 / 意见：\n" + fbText.value.trim();
+      }
+      function fbSync() {
+        var empty = fbText.value.trim() === "";
+        fbSend.disabled = empty;
+        fbCopy.disabled = empty;
+        fbNote.style.display = empty ? "" : "none";
+      }
+      fbText.addEventListener("input", fbSync);
+      fbSync();
+
+      fbSend.addEventListener("click", function () {
+        if (fbText.value.trim() === "") return;
+        var a = document.createElement("a");
+        a.href = "mailto:xlpxx2004@gmail.com"
+          + "?subject=" + encodeURIComponent("大肥鱼小站意见")
+          + "&body=" + encodeURIComponent(fbBody());
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast("正在打开邮件… · Opening your mail app…");
+      });
+
+      function fbCopyFallback(text, done) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); }
+        catch (e) { showToast("复制没成功，长按选中文字复制 · Copy failed — long-press to copy"); }
+        ta.remove();
+      }
+      fbCopy.addEventListener("click", function () {
+        if (fbText.value.trim() === "") return;
+        var text = fbBody();
+        function done() { showToast("已复制，粘贴发给站长就行 · Copied — paste it anywhere"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fbCopyFallback(text, done); });
+        } else {
+          fbCopyFallback(text, done);
+        }
       });
 
 
