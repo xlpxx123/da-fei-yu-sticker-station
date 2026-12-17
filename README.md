@@ -39,7 +39,7 @@ and watch real Token Factory usage accrue.
 ## Layout
 
 - `index.html` — the station (single-file page, mobile-first)
-- `assets/` — 16 animated GIF stickers + 2 gallery images
+- `assets/` — 16 animated GIF stickers (unified scene backgrounds) + 5 gallery portraits
 - `proxy/worker.js` — Nebius Mood Match proxy (Cloudflare Worker)
 
 ## Run locally
