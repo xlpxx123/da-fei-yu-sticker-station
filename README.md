@@ -20,21 +20,26 @@ fits your mood. Two layers:
 1. **Local keyword matcher** (live today) — 16 emotion classes with a
    priority order, bilingual keywords, and an honest fallback
    ("没太听懂，先给你一张快乐的") when nothing matches.
-2. **Open-model upgrade** (this week's ship) — the sentence is classified by
-   an open model on **Nebius Token Factory** (`Qwen/Qwen3-30B-A3B-Instruct-2507`,
-   OpenAI-compatible API at `api.tokenfactory.nebius.com/v1`). The model
-   returns one of the 16 emotions plus a confidence score as JSON. The local
-   result shows first; a confident model result refines it. Low confidence,
-   timeouts or errors fall back to the local matcher, so the feature never
-   breaks.
+2. **Open-model upgrade** (in progress, not live yet) — the sentence will be
+   classified by an open model on **Nebius Token Factory**
+   (`Qwen/Qwen3-30B-A3B-Instruct-2507`, OpenAI-compatible API at
+   `api.tokenfactory.nebius.com/v1`). The model returns one of the 16
+   emotions plus a confidence score as JSON. The local result shows first; a
+   confident model result refines it. Low confidence, timeouts or errors fall
+   back to the local matcher, so the feature never breaks. Status: the proxy
+   code in `proxy/worker.js` is ready; activation is waiting on Nebius
+   Builder Program credits. The live page currently runs the local matcher
+   only and makes no model calls yet.
 
 ### Why a proxy
 
 The station is a static page, so the Nebius API key must never ship in
 frontend code. `proxy/worker.js` is a small Cloudflare Worker that holds the
 key as a secret and exposes `POST /mood {text} -> {emotion, confidence}`.
-The frontend calls the proxy; judges can trigger Mood Match on the live page
-and watch real Token Factory usage accrue.
+Once the Nebius credits are active and the Worker is deployed with its
+secret, the frontend will call this proxy and Token Factory usage will be
+real and visible in the Nebius console. Until then, Mood Match on the live
+page is the local matcher described above.
 
 ## Layout
 
